@@ -33,12 +33,10 @@ class TaskListViewModel @Inject constructor(
 
     private fun loadTasks() {
         viewModelScope.launch {
-            getAllTasksUseCase().collect { tasks ->
-                _uiState.value = _uiState.value.copy(
-                    tasks = tasks,
-                    isLoading = false
-                )
-            }
+            // TODO(human): getAllTasksUseCaseを呼び出してFlowを収集し、
+            // 取得したtasksを使って_uiState.valueを更新してください
+            // ヒント: collect { } を使用してFlowから値を受け取り、
+            // copy()メソッドでtasksとisLoadingを更新します
         }
     }
 

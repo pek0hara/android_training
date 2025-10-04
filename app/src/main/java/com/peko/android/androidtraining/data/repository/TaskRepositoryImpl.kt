@@ -18,9 +18,11 @@ class TaskRepositoryImpl @Inject constructor(
 ) : TaskRepository {
 
     override fun getAllTasks(): Flow<List<Task>> {
-        return taskDao.getAllTasks().map { entities ->
-            entities.map { it.toDomain() }
-        }
+        // TODO(human): taskDao.getAllTasks()を呼び出してFlow<List<TaskEntity>>を取得し、
+        // map演算子を使ってTaskEntityのリストをTaskのリストに変換してください
+        // ヒント: 外側のmapはFlowの変換、内側のmapはListの変換です
+        // 各TaskEntityは it.toDomain() でTaskに変換できます
+        return taskDao.getAllTasks()
     }
 
     override suspend fun getTaskById(id: Long): Task? {
